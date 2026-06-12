@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+
+# uv
+.uv/
+
+# Tests / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Data — raw outputs are large (~2.5GB total); archived to Zenodo (10.5281/zenodo.20642039)
+# Processed CSVs are kept in-repo because the paper's tables read from them.
+data/raw/**/*.jsonl
+data/raw/**/*.parquet
+data/raw/**/*.json
+data/raw/**/*.npz
+data/raw/**/*.npy
+data/raw/**/*.pt
+data/raw/**/*.safetensors
+!data/raw/.gitkeep
+
+# Figures are kept in-repo because the paper embeds them directly.
+
+# Zip archives (workspace artifacts)
+*.zip
+
+# LaTeX build artifacts (kept locally, regenerable via pdflatex)
+paper_build/*.aux
+paper_build/*.log
+paper_build/*.out
+paper_build/*.bbl
+paper_build/*.blg
+paper_build/*.toc
+
+# HuggingFace cache
+.cache/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
