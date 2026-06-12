@@ -3,15 +3,19 @@
 % --- Packages ---
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
+\usepackage{lmodern}                          % Latin Modern with proper hinting (improves embedded-font fidelity)
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{mathtools}
 \usepackage{hyperref}
+\usepackage{xurl}                             % allow URL line breaks
 \usepackage{booktabs}
 \usepackage{graphicx}
-\usepackage{natbib}
-\usepackage[margin=1in]{geometry}
+\usepackage[round,authoryear]{natbib}         % APA-style author-year citations
+\usepackage[margin=1.375in,headheight=15pt]{geometry}  % NECO: 1 3/8 inch margin on all sides
+\usepackage{setspace}                         % NECO: double-spaced body text
 \usepackage{enumitem}
 \usepackage{xcolor}
+\usepackage{fancyhdr}                         % running title in header
 
 % --- Theorem environments ---
 \newtheorem{theorem}{Theorem}[section]
@@ -41,8 +45,25 @@ ORCID: 0009-0004-7089-5265}
 
 \date{}
 
+% --- NECO: running title (max 52 chars) -------------------------------- %
+\newcommand{\runningtitle}{Manifold Collapse in LLMs}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\runningtitle}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyhead[L]{\runningtitle}%
+  \fancyhead[R]{\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+
 \begin{document}
 \maketitle
+
+% NECO: double-spaced body (abstract included; equations/tables/bibliography use natural spacing)
+\doublespacing
 
 \begin{abstract}
 \citet{mabrok2026latent} proved that the expressibility gap of LLM hidden-state manifolds obeys a linear volume scaling law under regularity conditions including a positive margin gradient lower bound. We prove that this regularity fails under contextual constraint conflict. Using the Riemannian coarea formula, we show that when the empirical coarea density becomes singular near the Voronoi boundary --- $A_C(s) \sim s^{-\alpha}$ with $\alpha > 0$ --- the linear scaling $\eta(\varepsilon) \sim \varepsilon$ transitions to a sub-linear power law $\eta(\varepsilon) \sim \varepsilon^{1-\alpha}$ (Theorem~1). We prove that constraint conflict induces Fisher metric degeneration along margin-relevant directions, with Fisher sensitivity bounded by $O(1/K)$ when probability mass diffuses across $K$ competing alternatives (Theorem~2). Experiments on six transformer architectures (124M--1.5B parameters) across five constraint conflict levels confirm the theory: three of six models exhibit statistically significant scaling collapse under extreme conflict ($\beta < 1$ with 95\% bootstrap CI excluding 1), and five of six show at least one collapse cell across the five levels (8 of 30 cells total), with the strongest deviation at $\beta = 0.667$ $[0.595, 0.743]$ for OPT-1.3B. Fisher boundary distance contracts fivefold and Fisher metric eigenvalues contract by 50\% under strong conflict. We propose a three-phase classification of manifold response to constraint conflict: Navigation (connected, enriching), Collapse (degenerate), and Fragmentation (disconnected, hallucinatory).
@@ -681,8 +702,9 @@ One cell --- OPT-1.3B under control --- also yields $\beta < 1$ ($0.87$, CI $[0.
 \centering
 \caption{Slope $\beta$ and 95\% bootstrap CI for all 30 cells. $\star$ marks cells where the 95\% CI excludes $\beta = 1$. OPT-1.3B Control also exhibits $\beta < 1$; this likely reflects the model's inherently narrow baseline margin distribution rather than constraint-induced collapse, and serves as the model-specific reference against which conflict-induced deviations are measured.}
 \label{tab:slope}
-\setlength{\tabcolsep}{3pt}
+\setlength{\tabcolsep}{2pt}
 \footnotesize
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{lccccc}
 \toprule
 Model & Level 0 (Control) & Level 1 (Compat.) & Level 2 (Mild) & Level 3 (Strong) & Level 4 (Extreme) \\
@@ -694,7 +716,8 @@ GPT-2-XL & 0.92 [0.85, 1.01] & 1.00 [0.90, 1.10] & 0.93 [0.84, 1.03] & 0.84 [0.7
 OPT-1.3B & 0.87 [0.78, 0.97]$^{\star}$ & 0.93 [0.85, 1.02] & 1.01 [0.92, 1.11] & 0.87 [0.77, 0.96]$^{\star}$ & 0.67 [0.60, 0.74]$^{\star}$ \\
 Pythia-1B & 1.01 [0.92, 1.10] & 0.90 [0.80, 1.00]$^{\star}$ & 0.92 [0.83, 1.03] & 0.91 [0.81, 1.03] & 0.91 [0.83, 1.00] \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 \begin{table}[htbp]
@@ -942,6 +965,8 @@ The framework provides the first geometric explanation for empirically observed 
 Several directions remain open. First, the three-phase classification (Navigation, Collapse, Fragmentation) proposed in Proposition~\ref{prop:phases} requires direct topological measurement --- persistent homology applied to hidden-state point clouds --- to distinguish the phases experimentally. Second, the Navigation phase, in which conflicting but topologically connected constraints enrich rather than degrade the output space, warrants its own theoretical treatment. Third, extension to instruction-tuned models and to larger scales (10B+ parameters) would test the generality of the collapse phenomenon. Finally, the relationship between our coarea singularity framework and the attractor-basin dynamics of \citet{cherukuri2026hallucination} offers a path toward a unified geometric theory of LLM failure modes.
 
 
+% APA-style references (author-year, alphabetical) — plainnat is the closest natbib style
+\singlespacing
 \bibliographystyle{plainnat}
 \bibliography{references}
 
